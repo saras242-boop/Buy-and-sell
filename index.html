@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>كود ماركت - أكواد احترافية جاهزة</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-color: #667eea;
+      --secondary-color: #764ba2;
+      --accent-color: #f093fb;
+      --text-dark: #2d3748;
+      --text-light: #718096;
+      --bg-light: #f7fafc;
+      --white: #ffffff;
+      --shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+      --shadow-lg: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+      --border-radius: 16px;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, var(--bg-light) 0%, #e2e8f0 100%);
+      direction: rtl;
+      text-align: right;
+      line-height: 1.6;
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      padding: 80px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .header::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="50" cy="50" r="1" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+      opacity: 0.1;
+    }
+
+    .header-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+      letter-spacing: -1px;
+    }
+
+    .header .subtitle {
+      font-size: 1.3rem;
+      opacity: 0.95;
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 80px 0;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: var(--text-light);
+      font-size: 1.1rem;
+      margin-bottom: 60px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Code Grid */
+    .codes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 30px;
+      margin-bottom: 60px;
+    }
+
+    .code-card {
+      background: var(--white);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .code-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    }
+
+    .code-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .code-icon {
+      width: 60px;
+      height: 60px;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      font-size: 1.5rem;
+      color: var(--white);
+    }
+
+    .code-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .code-description {
+      color: var(--text-light);
+      margin-bottom: 20px;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .code-features {
+      list-style: none;
+      margin-bottom: 25px;
+    }
+
+    .code-features li {
+      padding: 5px 0;
+      color: var(--text-light);
+      font-size: 0.9rem;
+      position: relative;
+      padding-right: 20px;
+    }
+
+    .code-features li::before {
+      content: '✓';
+      position: absolute;
+      right: 0;
+      color: #10b981;
+      font-weight: bold;
+    }
+
+    .price-section {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 25px;
+      padding-top: 20px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-color);
+    }
+
+    .price-currency {
+      font-size: 1rem;
+      color: var(--text-light);
+      margin-left: 5px;
+    }
+
+    .old-price {
+      font-size: 1rem;
+      color: var(--text-light);
+      text-decoration: line-through;
+      margin-left: 10px;
+    }
+
+    .discount-badge {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      color: var(--white);
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .buy-button {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+      color: var(--white);
+      border: none;
+      padding: 16px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .buy-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: var(--transition);
+    }
+
+    .buy-button:hover::before {
+      left: 100%;
+    }
+
+    .buy-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    .buy-button:active {
+      transform: translateY(0);
+    }
+
+    /* Features Section */
+    .features {
+      background: var(--white);
+      padding: 80px 0;
+      margin: 60px 0;
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .feature-item {
+      text-align: center;
+      padding: 20px;
+    }
+
+    .feature-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .feature-text {
+      color: var(--text-light);
+      line-height: 1.6;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      margin: 50px auto;
+      padding: 40px;
+      border-radius: var(--border-radius);
+      width: 90%;
+      max-width: 500px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      animation: modalAppear 0.3s ease-out;
+    }
+
+    @keyframes modalAppear {
+      from {
+        opacity: 0;
+        transform: translateY(-30px) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .modal-icon {
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      font-size: 2rem;
+      color: var(--white);
+    }
+
+    .modal h2 {
+      font-size: 1.8rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .modal p {
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .close {
+      position: absolute;
+      right: 20px;
+      top: 20px;
+      color: var(--text-light);
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .close:hover {
+      color: var(--text-dark);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      
+      .header .subtitle {
+        font-size: 1.1rem;
+      }
+      
+      .stats {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .codes-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      
+      .section-title {
+        font-size: 2rem;
+      }
+      
+      .modal-content {
+        margin: 20px auto;
+        padding: 30px 20px;
+      }
+    }
+
+    /* Loading Animation */
+    .loading {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top-color: var(--white);
+      animation: spin 1s ease-in-out infinite;
+      margin-right: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <h1><i class="fas fa-code"></i> كود ماركت</h1>
+        <p class="subtitle">أكواد احترافية جاهزة من مطورين خبراء | جودة عالية وتحديثات مستمرة</p>
+        <div class="stats">
+          <div class="stat-item">
+            <span class="stat-number">1,200+</span>
+            <span class="stat-label">عميل راضي</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">500+</span>
+            <span class="stat-label">كود متاح</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">24/7</span>
+            <span class="stat-label">دعم فني</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <h2 class="section-title">أكوادنا المميزة</h2>
+      <p class="section-subtitle">اختر من مجموعة واسعة من الأكواد الاحترافية المطورة بأحدث التقنيات</p>
+      
+      <div class="codes-grid">
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-user-lock"></i>
+          </div>
+          <h3 class="code-title">نظام تسجيل دخول متقدم</h3>
+          <p class="code-description">نظام تسجيل دخول شامل مع حماية أمنية متقدمة وتشفير البيانات</p>
+          <ul class="code-features">
+            <li>تشفير كلمات المرور</li>
+            <li>حماية من الهجمات</li>
+            <li>تسجيل دخول بالشبكات الاجتماعية</li>
+            <li>واجهة مستخدم حديثة</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">25<span class="price-currency">دولار</span></span>
+              <span class="old-price">40 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 37%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('نظام تسجيل دخول متقدم', 25)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-envelope-open-text"></i>
+          </div>
+          <h3 class="code-title">نظام تفعيل البريد الإلكتروني</h3>
+          <p class="code-description">نظام تفعيل حسابات متطور مع قوالب بريد إلكتروني جذابة</p>
+          <ul class="code-features">
+            <li>قوالب HTML احترافية</li>
+            <li>تتبع حالة التفعيل</li>
+            <li>إعادة إرسال الرمز</li>
+            <li>إشعارات فورية</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">30<span class="price-currency">دولار</span></span>
+              <span class="old-price">45 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 33%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('نظام تفعيل البريد الإلكتروني', 30)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-comments"></i>
+          </div>
+          <h3 class="code-title">صفحة اتصل بنا التفاعلية</h3>
+          <p class="code-description">صفحة اتصال حديثة مع خريطة تفاعلية ونماذج ذكية</p>
+          <ul class="code-features">
+            <li>خريطة جوجل تفاعلية</li>
+            <li>نموذج اتصال ذكي</li>
+            <li>تصميم متجاوب</li>
+            <li>رسائل تأكيد مخصصة</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">18<span class="price-currency">دولار</span></span>
+              <span class="old-price">25 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 28%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('صفحة اتصل بنا التفاعلية', 18)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-shopping-bag"></i>
+          </div>
+          <h3 class="code-title">متجر إلكتروني متكامل</h3>
+          <p class="code-description">نظام متجر إلكتروني شامل مع إدارة المنتجات والمدفوعات</p>
+          <ul class="code-features">
+            <li>لوحة إدارة متقدمة</li>
+            <li>نظام دفع آمن</li>
+            <li>إدارة المخزون</li>
+            <li>تقارير مبيعات تفصيلية</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">85<span class="price-currency">دولار</span></span>
+              <span class="old-price">120 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 29%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('متجر إلكتروني متكامل', 85)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 class="code-title">لوحة تحكم تحليلية</h3>
+          <p class="code-description">لوحة تحكم متطورة مع رسوم بيانية تفاعلية وتقارير شاملة</p>
+          <ul class="code-features">
+            <li>رسوم بيانية تفاعلية</li>
+            <li>تقارير فورية</li>
+            <li>واجهة مستخدم حديثة</li>
+            <li>تصدير البيانات</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">55<span class="price-currency">دولار</span></span>
+              <span class="old-price">75 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 27%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('لوحة تحكم تحليلية', 55)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+
+        <div class="code-card">
+          <div class="code-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3 class="code-title">تطبيق موبايل PWA</h3>
+          <p class="code-description">تطبيق ويب تقدمي يعمل على جميع الأجهزة مع تجربة مستخدم مميزة</p>
+          <ul class="code-features">
+            <li>يعمل بدون إنترنت</li>
+            <li>إشعارات فورية</li>
+            <li>تثبيت على الجهاز</li>
+            <li>سرعة تحميل فائقة</li>
+          </ul>
+          <div class="price-section">
+            <div>
+              <span class="price">65<span class="price-currency">دولار</span></span>
+              <span class="old-price">90 دولار</span>
+            </div>
+            <span class="discount-badge">خصم 28%</span>
+          </div>
+          <button class="buy-button" onclick="buyCode('تطبيق موبايل PWA', 65)">
+            <i class="fas fa-shopping-cart"></i> اشتري الآن
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="section-title">لماذا تختار كود ماركت؟</h2>
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 class="feature-title">جودة مضمونة</h3>
+          <p class="feature-text">جميع أكوادنا تم اختبارها بعناية وتتبع أفضل ممارسات البرمجة</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-headset"></i>
+          </div>
+          <h3 class="feature-title">دعم فني 24/7</h3>
+          <p class="feature-text">فريق دعم متخصص جاهز لمساعدتك في أي وقت</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-sync-alt"></i>
+          </div>
+          <h3 class="feature-title">تحديثات مجانية</h3>
+          <p class="feature-text">احصل على تحديثات مجانية لجميع الأكواد التي تشتريها</p>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">
+            <i class="fas fa-file-code"></i>
+          </div>
+          <h3 class="feature-title">كود نظيف</h3>
+          <p class="feature-text">أكواد منظمة وموثقة بشكل احترافي لسهولة التعديل</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div id="purchaseModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <div class="modal-header">
+        <div class="modal-icon">
+          <i class="fas fa-check"></i>
+        </div>
+        <h2>تم الشراء بنجاح!</h2>
+      </div>
+      <p id="modalText"></p>
+      <p><strong>سيتم إرسال الكود إلى بريدك الإلكتروني خلال 5 دقائق</strong></p>
+      <button class="buy-button" onclick="closeModal()">
+        <i class="fas fa-times"></i> إغلاق
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function buyCode(name, price) {
+      const button = event.target;
+      const originalText = button.innerHTML;
+      
+      // Show loading state
+      button.innerHTML = '<span class="loading"></span> جاري المعالجة...';
+      button.disabled = true;
+      
+      // Simulate processing time
+      setTimeout(() => {
+        // Reset button
+        button.innerHTML = originalText;
+        button.disabled = false;
+        
+        // Show success modal
+        document.getElementById('modalText').textContent = 
+          `تم شراء "${name}" بنجاح!\nإجمالي المبلغ: ${price} دولار`;
+        document.getElementById('purchaseModal').style.display = 'block';
+        
+        // Add purchase animation
+        button.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+        button.innerHTML = '<i class="fas fa-check"></i> تم الشراء';
+        
+        setTimeout(() => {
+          button.style.background = '';
+          button.innerHTML = originalText;
+        }, 3000);
+        
+      }, 2000);
+    }
+
+    function closeModal() {
+      document.getElementById('purchaseModal').style.display = 'none';
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+      const modal = document.getElementById('purchaseModal');
+      if (event.target == modal) {
+        modal.style.display = 'none';
+      }
+    }
+
+    // Close modal with Escape key
+    document.addEventListener('keydown', function(event) {
+      if (event.key === 'Escape') {
+        closeModal();
+      }
+    });
+
+    // Add smooth scroll behavior
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+
+    // Add intersection observer for animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translateY(0)';
+        }
+      });
+    }, observerOptions);
+
+    // Observe all code cards
+    document.querySelectorAll('.code-card').forEach(card => {
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(30px)';
+      card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(card);
+    });
+  </script>
+</body>
+</html>
